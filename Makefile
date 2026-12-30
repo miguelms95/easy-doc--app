@@ -18,10 +18,10 @@ install: ## Install dependencies
 run: $(PLATFORM) ## Run the app (PLATFORM=ios|android, default ios)
 
 ios: ## Build and run on iOS
-	pnpm ios
+	pnpm exec expo run:ios
 
 android: ## Build and run on Android
-	pnpm android
+	pnpm exec expo run:android
 
 typecheck: ## Check TypeScript types
 	pnpm typecheck
