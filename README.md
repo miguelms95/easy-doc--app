@@ -4,7 +4,7 @@
 
 <h1 align="center">Easy Doc</h1>
 
-<p align="center">A minimalist, offline app for iOS and Android to read, sign and fill documents.</p>
+<p align="center">Simple, always free app to sign docs. Works offline on iOS and Android.</p>
 
 ## Features
 
