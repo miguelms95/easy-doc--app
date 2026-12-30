@@ -20,7 +20,7 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Rules
 
 - This project uses **pnpm**: install with `pnpm exec expo install <package>`, never npm, yarn or bun.
-- Commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`).
+- Commit after every step, with a Conventional Commits message (`feat:`, `fix:`, `chore:`, `docs:`). Don't batch unrelated changes into one commit.
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library, run `npx @expo/agent-cli status` to learn whether the app is compatible with Expo Go or needs a development build.
