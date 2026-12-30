@@ -3,8 +3,6 @@
 ANDROID_HOME ?= $(HOME)/Library/Android/sdk
 export ANDROID_HOME
 
-# Which platform "make run" starts: ios or android
-PLATFORM ?= ios
 APK := $(HOME)/Downloads/EasyDoc-arm64.apk
 
 .PHONY: help install run ios android typecheck test check apk clean
@@ -15,7 +13,8 @@ help: ## Show this help
 install: ## Install dependencies
 	pnpm install
 
-run: $(PLATFORM) ## Run the app (PLATFORM=ios|android, default ios)
+run: ## Start the Expo dev server (build once with make ios or make android)
+	pnpm exec expo start
 
 ios: ## Build and run on iOS
 	pnpm exec expo run:ios
