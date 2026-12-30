@@ -7,12 +7,14 @@ import {
 } from 'react-native';
 import DocRender, { type PageSize } from '../modules/doc-render';
 import { DraggableItem } from './DraggableItem';
+import { Glass } from './Glass';
 import { SignatureSheet } from './SignatureSheet';
 import { stamp, textAspect, type Item } from './stamp';
 import type { Doc, Signature } from './storage';
 import type { Theme } from './theme';
 
 const GAP = 12;
+const TOOLBAR_SPACE = 80;
 type NewItem =
   | { kind: 'image'; base64: string; mime: 'image/png' | 'image/jpeg'; width: number; aspect: number }
   | { kind: 'text'; text: string; width: number; aspect: number }
@@ -109,12 +111,18 @@ export function Editor({ doc, theme, onClose }: { doc: Doc; theme: Theme; onClos
     </Pressable>
   );
 
+  const pill = (child: React.ReactNode) => (
+    <Glass fallback={theme.card} style={styles.pill}>
+      {child}
+    </Glass>
+  );
+
   return (
     <View style={{ flex: 1 }}>
       <View style={styles.header}>
-        {button('Close', close)}
+        {pill(button('Close', close))}
         <Text numberOfLines={1} style={[styles.title, { color: theme.text }]}>{doc.name}</Text>
-        {busy ? <ActivityIndicator style={styles.button} /> : button('Export', exportPdf)}
+        {pill(busy ? <ActivityIndicator style={styles.button} /> : button('Export', exportPdf))}
       </View>
       {!pages.length && <ActivityIndicator style={{ flex: 1 }} />}
       <FlatList
@@ -122,7 +130,7 @@ export function Editor({ doc, theme, onClose }: { doc: Doc; theme: Theme; onClos
         keyExtractor={(_, index) => `${index}`}
         scrollEnabled={!dragging}
         removeClippedSubviews={false}
-        contentContainerStyle={{ padding: GAP, gap: GAP }}
+        contentContainerStyle={{ padding: GAP, paddingBottom: TOOLBAR_SPACE, gap: GAP }}
         onViewableItemsChanged={onViewable.current}
         viewabilityConfig={viewabilityConfig.current}
         renderItem={({ item: size, index }) => {
@@ -148,12 +156,13 @@ export function Editor({ doc, theme, onClose }: { doc: Doc; theme: Theme; onClos
           );
         }}
       />
-      <View style={[styles.toolbar, { backgroundColor: theme.card }]}>
+      {/* Floats over the pages, so the glass has something to refract. */}
+      <Glass fallback={theme.card} style={styles.toolbar}>
         {button('Sign', () => setSigning(true))}
         {button('Text', () => setTyping(''))}
         {button('Date', () => addText(new Date().toLocaleDateString()))}
         {button('Check', () => add({ kind: 'check', width: 0.04, aspect: 1 }))}
-      </View>
+      </Glass>
 
       <SignatureSheet visible={signing} theme={theme} onPick={addSignature} onClose={() => setSigning(false)} />
 
@@ -179,7 +188,11 @@ export function Editor({ doc, theme, onClose }: { doc: Doc; theme: Theme; onClos
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8 },
   title: { flex: 1, textAlign: 'center', fontSize: 16, fontWeight: '600' },
-  toolbar: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 6 },
+  toolbar: {
+    position: 'absolute', left: GAP, right: GAP, bottom: GAP,
+    flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 6, borderRadius: 30,
+  },
+  pill: { borderRadius: 22 },
   button: { padding: 12 },
   buttonText: { fontSize: 16, fontWeight: '600' },
   backdrop: { flex: 1, backgroundColor: '#0006' },

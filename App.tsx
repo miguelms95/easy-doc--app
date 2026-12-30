@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import DocRender from './modules/doc-render';
 import { Editor } from './src/Editor';
+import { Glass } from './src/Glass';
 import { importDocument, readNames, recentDocuments, saveName, type Doc } from './src/storage';
 import { useTheme } from './src/theme';
 
@@ -76,9 +77,11 @@ export default function App() {
                   </Pressable>
                 )}
               />
-              <Pressable onPress={pick} disabled={busy} style={[styles.open, { backgroundColor: theme.accent }]}>
-                {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.openText}>Open</Text>}
-              </Pressable>
+              <Glass fallback={theme.accent} tint={theme.accent} style={styles.openShape}>
+                <Pressable onPress={pick} disabled={busy} style={styles.open} accessibilityRole="button">
+                  {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.openText}>Open</Text>}
+                </Pressable>
+              </Glass>
             </View>
           )}
         </SafeAreaView>
@@ -91,6 +94,7 @@ const styles = StyleSheet.create({
   home: { flex: 1, padding: 20, gap: 16 },
   heading: { fontSize: 34, fontWeight: '700' },
   row: { padding: 16, borderRadius: 12 },
-  open: { padding: 16, borderRadius: 14, alignItems: 'center' },
+  openShape: { borderRadius: 28 },
+  open: { padding: 17, alignItems: 'center' },
   openText: { color: '#fff', fontSize: 17, fontWeight: '600' },
 });
