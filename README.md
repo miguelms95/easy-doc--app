@@ -28,6 +28,8 @@ You can also add text, today's date and checkmarks.
 
 ## Development
 
+Run `make` to list the common commands, such as `make run`.
+
 Needs Node 24, pnpm, Xcode with CocoaPods, and the Android SDK. Expo Go cannot run it, because it includes a native module.
 
 ```sh
