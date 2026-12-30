@@ -1,6 +1,10 @@
-# Easy Doc
+<p align="center">
+  <img src="assets/logo.svg" width="128" alt="Easy Doc logo">
+</p>
 
-A minimalist, offline app for iOS and Android to read, sign and fill documents.
+<h1 align="center">Easy Doc</h1>
+
+<p align="center">A minimalist, offline app for iOS and Android to read, sign and fill documents.</p>
 
 ## Features
 
